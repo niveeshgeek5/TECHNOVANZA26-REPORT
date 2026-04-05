@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technovanza 2026 — HOD Report</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:#060a10; --card:#0b1120; --card2:#0d1525;
+  --border:#0f2040; --border2:#1a3060;
+  --cyan:#00e5ff; --pink:#ff2d78; --green:#00ff6a;
+  --yellow:#ffe600; --orange:#ff6200; --purple:#b44fff;
+  --magenta:#ff44cc; --teal:#00ffcc;
+  --text:#cce8ff; --text-dim:#3a6090; --text-muted:#5a80aa;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Rajdhani',sans-serif; font-weight:400;
+  background-image:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(0,60,120,0.22) 0%,transparent 70%);
+  cursor:none;
+}
+.page{max-width:800px;margin:0 auto;padding:36px 20px 60px;position:relative;z-index:2;}
+
+/* CURSOR */
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--cyan);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.08s,width 0.2s,height 0.2s;
+  mix-blend-mode:screen;
+  box-shadow:0 0 16px var(--cyan),0 0 32px rgba(0,229,255,0.35);
+}
+#cursor-ring{
+  position:fixed;width:38px;height:38px;
+  border:1px solid rgba(0,229,255,0.45);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.18s cubic-bezier(.17,.67,.35,1.1),width 0.25s,height 0.25s;
+}
+
+/* PARTICLES */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:1;}
+
+/* HEADER */
+.report-header{text-align:center;padding:28px 0 24px;border-bottom:1px solid var(--border2);margin-bottom:32px;position:relative;}
+.report-header::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);}
+.report-college{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.25em;color:var(--text-muted);text-transform:uppercase;margin-bottom:10px;}
+.report-title{font-family:'Orbitron',monospace;font-size:clamp(28px,7vw,48px);font-weight:900;letter-spacing:0.06em;color:var(--cyan);text-shadow:0 0 30px rgba(0,229,255,0.5),0 0 60px rgba(0,229,255,0.2);line-height:1;margin-bottom:16px;}
+.meta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.meta-chip{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.15em;padding:5px 14px;border-radius:3px;text-transform:uppercase;}
+.chip-cyan{background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.3);color:var(--cyan);}
+.chip-dim{background:rgba(255,255,255,0.03);border:1px solid var(--border2);color:var(--text-muted);}
+
+/* HERO */
+.hero-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:36px;}
+.hero-card{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:18px 10px;text-align:center;position:relative;overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;}
+.hero-card:hover{transform:translateY(-6px);border-color:var(--lc,var(--cyan));box-shadow:0 14px 40px color-mix(in srgb,var(--lc,var(--cyan)) 22%,transparent);}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--lc,var(--cyan));}
+.hero-card:nth-child(1){--lc:var(--cyan);}
+.hero-card:nth-child(2){--lc:var(--pink);}
+.hero-card:nth-child(3){--lc:var(--green);}
+.hero-card:nth-child(4){--lc:var(--yellow);}
+.hero-val{font-family:'Orbitron',monospace;font-size:clamp(24px,5vw,36px);font-weight:900;color:var(--lc,var(--cyan));text-shadow:0 0 20px var(--lc,var(--cyan));line-height:1;margin-bottom:6px;}
+.hero-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--text-muted);text-transform:uppercase;}
+
+/* SECTION TITLE */
+.sec-title{font-family:'Orbitron',monospace;font-size:clamp(14px,3.5vw,20px);font-weight:700;letter-spacing:0.12em;color:var(--cyan);text-shadow:0 0 18px rgba(0,229,255,0.35);margin:40px 0 18px;text-transform:uppercase;line-height:1.25;}
+.sec-divider{height:1px;background:linear-gradient(90deg,rgba(0,229,255,0.4),rgba(0,229,255,0.1),transparent);margin-bottom:20px;}
+
+/* EVENT CARDS */
+.events-grid{display:flex;flex-direction:column;gap:14px;}
+.event-card{background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:20px 20px 18px;position:relative;overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;}
+.event-card:hover{transform:translateY(-4px) translateX(3px);border-color:var(--ec,var(--cyan));box-shadow:-3px 6px 32px rgba(0,0,0,0.5);}
+.event-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--ec,var(--cyan));}
+.ev-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;}
+.ev-name{font-family:'Orbitron',monospace;font-size:clamp(14px,3.5vw,18px);font-weight:700;letter-spacing:0.1em;color:#fff;}
+.ev-tag{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.12em;padding:4px 10px;border-radius:4px;text-transform:uppercase;margin-left:8px;flex-shrink:0;}
+.tag-team{background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.35);color:var(--cyan);}
+.tag-indiv{background:rgba(255,45,120,0.12);border:1px solid rgba(255,45,120,0.35);color:var(--pink);}
+.ev-count{font-family:'Orbitron',monospace;font-size:clamp(28px,7vw,40px);font-weight:900;line-height:1;margin:6px 0 2px;}
+.ev-count-lbl{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--text-muted);text-transform:uppercase;margin-bottom:16px;}
+.dept-bars{display:flex;flex-direction:column;gap:7px;}
+.db-row{display:grid;grid-template-columns:56px 1fr 28px;align-items:center;gap:10px;}
+.db-lbl{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--text-muted);text-align:right;}
+.db-track{background:rgba(255,255,255,0.04);border-radius:3px;height:18px;overflow:hidden;}
+.db-fill{height:100%;border-radius:3px;position:relative;overflow:hidden;}
+.db-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent);background-size:200% 100%;animation:shimmer 2.8s ease infinite;}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+.db-cnt{font-family:'Share Tech Mono',monospace;font-size:12px;color:#fff;text-align:right;}
+
+/* TABLE */
+.tbl-wrap{background:var(--card);border:1px solid var(--border2);border-radius:10px;overflow:hidden;}
+.tbl-legend{padding:12px 16px 10px;border-bottom:1px solid var(--border2);display:flex;gap:16px;flex-wrap:wrap;}
+.tbl-legend span{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--text-muted);}
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);padding:10px 14px;border-bottom:1px solid var(--border2);text-align:left;background:rgba(255,255,255,0.02);}
+.data-table th:not(:first-child){text-align:right;}
+.data-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.data-table tbody tr:last-child td{border-bottom:none;}
+.data-table tbody tr{background:var(--card);}
+.data-table tbody tr:hover td{background:var(--card2);}
+.dept-cell{display:flex;align-items:center;font-family:'Share Tech Mono',monospace;font-size:13px;color:#cce8ff;}
+.dept-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;flex-shrink:0;}
+.n-cell{font-family:'Share Tech Mono',monospace;font-size:13px;text-align:right;}
+.c-cyan{color:var(--cyan);}
+.c-pink{color:var(--pink);}
+.c-white{color:#fff;font-size:14px;}
+.data-table tfoot td{background:rgba(0,229,255,0.06);border-top:1px solid rgba(0,229,255,0.25);border-bottom:none;font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:0.1em;padding:12px 14px;}
+.data-table tfoot .c-cyan{font-size:14px;}
+.data-table tfoot .c-pink{font-size:14px;}
+.data-table tfoot .c-white{font-size:14px;color:var(--yellow);}
+.foot-lbl{font-family:'Orbitron',monospace;font-size:11px;letter-spacing:0.12em;color:var(--text-muted);text-transform:uppercase;}
+
+/* RANKING */
+.rank-list{display:flex;flex-direction:column;gap:10px;}
+.rank-row{display:grid;grid-template-columns:36px 70px 1fr 40px;align-items:center;gap:12px;}
+.rank-num{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;text-align:center;}
+.rank-dept{font-family:'Orbitron',monospace;font-size:14px;font-weight:600;letter-spacing:0.06em;}
+.rank-track{background:rgba(255,255,255,0.04);border-radius:3px;height:22px;overflow:hidden;}
+.rank-fill{height:100%;border-radius:3px;position:relative;overflow:hidden;}
+.rank-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent);background-size:200% 100%;animation:shimmer 3.2s ease infinite;}
+.rank-cnt{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;text-align:right;}
+
+/* FOOTER */
+.report-footer{margin-top:60px;border-top:1px solid var(--border2);padding-top:20px;text-align:center;position:relative;}
+.report-footer::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:80px;height:1px;background:var(--cyan);}
+.footer-txt{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.18em;color:var(--text-dim);text-transform:uppercase;}
+
+@media(max-width:500px){
+  .hero-row{grid-template-columns:1fr 1fr;}
+  .rank-row{grid-template-columns:28px 52px 1fr 36px;}
+  .db-row{grid-template-columns:44px 1fr 24px;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="particles"></canvas>
+
+<div class="page">
+
+  <div class="report-header">
+    <div class="report-college">Anjalai Ammal Mahalingam Engineering College · CSE Dept</div>
+    <div class="report-title">TECHNOVANZA</div>
+    <div class="meta-row">
+      <span class="meta-chip chip-cyan">March 2026</span>
+      <span class="meta-chip chip-dim">HOD Review Report</span>
+    </div>
+  </div>
+
+  <div class="hero-row">
+    <div class="hero-card"><div class="hero-val">161</div><div class="hero-lbl">Total<br>Participants</div></div>
+    <div class="hero-card"><div class="hero-val">8</div><div class="hero-lbl">Departments<br>Represented</div></div>
+    <div class="hero-card"><div class="hero-val">8</div><div class="hero-lbl">Events<br>Conducted</div></div>
+    <div class="hero-card"><div class="hero-val">56</div><div class="hero-lbl">CSE<br>Turnout</div></div>
+  </div>
+
+  <div class="sec-title">⬡ Technical Events</div>
+  <div class="sec-divider"></div>
+  <div class="events-grid" id="techGrid"></div>
+
+  <div class="sec-title" style="color:var(--pink);text-shadow:0 0 18px rgba(255,45,120,0.35);margin-top:48px;">⬡ Non-Technical Events</div>
+  <div class="sec-divider" style="background:linear-gradient(90deg,rgba(255,45,120,0.4),rgba(255,45,120,0.1),transparent);"></div>
+  <div class="events-grid" id="nonTechGrid"></div>
+
+  <div class="sec-title" style="margin-top:48px;">⬡ Technical vs Non-Technical<br>Participation</div>
+  <div class="sec-divider"></div>
+  <div class="tbl-wrap">
+    <div class="tbl-legend">
+      <span><span style="color:var(--cyan)">■</span> TECH: Coding · Debugging · AI Prompt · Ideathon</span>
+      <span><span style="color:var(--pink)">■</span> NON-TECH: Meme · Chess · Photography · Rapid Rush</span>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Department</th><th>Technical</th><th>Non-Technical</th><th>Total</th></tr></thead>
+      <tbody id="catBody"></tbody>
+      <tfoot id="catFoot"></tfoot>
+    </table>
+  </div>
+
+  <div class="sec-title" style="margin-top:48px;">⬡ Overall Department<br>Participation Ranking</div>
+  <div class="sec-divider"></div>
+  <div class="rank-list" id="rankList"></div>
+
+  <div class="report-footer">
+    <div class="footer-txt">TECHNOVANZA 2026 · Prepared for HOD Review · AAMEC-CSE</div>
+  </div>
+</div>
+
+<script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('.event-card,.hero-card,.rank-row').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.style.transform='translate(-50%,-50%) scale(2)';
+    ring.style.transform='translate(-50%,-50%) scale(1.6)';
+    ring.style.borderColor='rgba(0,229,255,0.85)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.borderColor='rgba(0,229,255,0.45)';
+  });
+});
+
+/* ── PARTICLES ── */
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+resize(); window.addEventListener('resize',resize);
+const COLORS=['#00e5ff','#b44fff','#ff2d78','#00ff6a','#ffe600'];
+const pts=Array.from({length:60},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  vx:(Math.random()-0.5)*0.35,
+  vy:(Math.random()-0.5)*0.35,
+  r:Math.random()*1.4+0.4,
+  c:COLORS[Math.floor(Math.random()*COLORS.length)],
+  o:Math.random()*0.35+0.1
+}));
+(function animPts(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width)  p.vx*=-1;
+    if(p.y<0||p.y>canvas.height) p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c+Math.round(p.o*255).toString(16).padStart(2,'0');
+    ctx.fill();
+  });
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
+      if(d<110){
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x,pts[i].y);
+        ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle='rgba(0,229,255,'+(0.07*(1-d/110)).toFixed(3)+')';
+        ctx.lineWidth=0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animPts);
+})();
+
+/* ── DATA ── */
+const DC={
+  CSE:'#00e5ff',IT:'#ff2d78',ECE:'#00ff6a',EEE:'#ffe600',
+  MECH:'#ff6200',CIVIL:'#b44fff',AIDS:'#ff44cc',CHEM:'#00ffcc'
+};
+const TECH_EVENTS=[
+  {name:'IDEATHON', tag:'TEAM',       tagClass:'tag-team',  color:'#00e5ff',total:46,depts:{ECE:18,CSE:12,IT:7,MECH:4,EEE:2,CHEM:2,CIVIL:1}},
+  {name:'CODING',   tag:'INDIVIDUAL', tagClass:'tag-indiv', color:'#ff2d78',total:29,depts:{IT:13,CSE:9,AIDS:3,CIVIL:2,EEE:1,CHEM:1}},
+  {name:'AI PROMPT',tag:'INDIVIDUAL', tagClass:'tag-indiv', color:'#00ff6a',total:27,depts:{CSE:9,ECE:7,EEE:4,CHEM:3,IT:2,MECH:1,CIVIL:1}},
+  {name:'DEBUGGING',tag:'INDIVIDUAL', tagClass:'tag-indiv', color:'#ffe600',total:29,depts:{CSE:22,IT:4,EEE:1,CIVIL:1,CHEM:1}},
+];
+const NONTECH_EVENTS=[
+  {name:'RAPID RUSH',  tag:'TEAM',       tagClass:'tag-team',  color:'#b44fff',total:60,depts:{CSE:24,IT:11,ECE:11,CIVIL:8,EEE:2,AIDS:2,CHEM:2}},
+  {name:'MEME',        tag:'INDIVIDUAL', tagClass:'tag-indiv', color:'#ff44cc',total:29,depts:{IT:13,CSE:6,AIDS:3,CHEM:3,ECE:2,EEE:1,MECH:1}},
+  {name:'CHESS',       tag:'INDIVIDUAL', tagClass:'tag-indiv', color:'#00ffcc',total:18,depts:{CSE:6,IT:3,ECE:3,EEE:3,CIVIL:2,AIDS:1}},
+  {name:'PHOTOGRAPHY', tag:'INDIVIDUAL', tagClass:'tag-indiv', color:'#ff6200',total:12,depts:{ECE:6,CSE:2,MECH:2,IT:1,CIVIL:1}},
+];
+const DEPT_UNIQUE ={CSE:56,IT:36,ECE:30,CIVIL:12,EEE:9,CHEM:8,MECH:5,AIDS:5};
+const DEPT_TECH   ={CSE:52,IT:23,ECE:23,EEE:6,MECH:5,CIVIL:5,AIDS:2,CHEM:6};
+const DEPT_NONTECH={CSE:38,IT:28,ECE:21,EEE:6,MECH:3,CIVIL:11,AIDS:5,CHEM:5};
+
+function buildEventCards(events,containerId){
+  const el=document.getElementById(containerId);
+  events.forEach(ev=>{
+    const maxV=Math.max(...Object.values(ev.depts));
+    const sorted=Object.entries(ev.depts).sort((a,b)=>b[1]-a[1]);
+    const bars=sorted.map(([d,c])=>{
+      const pct=(c/maxV*100).toFixed(1);
+      const col=DC[d]||'#aaa';
+      return `<div class="db-row">
+        <div class="db-lbl">${d}</div>
+        <div class="db-track"><div class="db-fill" style="width:${pct}%;background:${col}"></div></div>
+        <div class="db-cnt" style="color:${col}">${c}</div>
+      </div>`;
+    }).join('');
+    el.innerHTML+=`
+      <div class="event-card" style="--ec:${ev.color}">
+        <div class="ev-header">
+          <div class="ev-name">${ev.name}</div>
+          <span class="ev-tag ${ev.tagClass}">${ev.tag}</span>
+        </div>
+        <div class="ev-count" style="color:${ev.color};text-shadow:0 0 18px ${ev.color}">${ev.total}</div>
+        <div class="ev-count-lbl">Participants</div>
+        <div class="dept-bars">${bars}</div>
+      </div>`;
+  });
+}
+buildEventCards(TECH_EVENTS,'techGrid');
+buildEventCards(NONTECH_EVENTS,'nonTechGrid');
+
+const tb=document.getElementById('catBody');
+const sortedD=Object.entries(DEPT_UNIQUE).sort((a,b)=>b[1]-a[1]);
+let tT=0,nT=0,gT=0;
+sortedD.forEach(([d,tot])=>{
+  const t=DEPT_TECH[d]||0,n=DEPT_NONTECH[d]||0,col=DC[d]||'#aaa';
+  tT+=t; nT+=n; gT+=tot;
+  tb.innerHTML+=`<tr>
+    <td><div class="dept-cell"><span class="dept-dot" style="background:${col}"></span>${d}</div></td>
+    <td class="n-cell c-cyan">${t}</td>
+    <td class="n-cell c-pink">${n}</td>
+    <td class="n-cell c-white">${tot}</td>
+  </tr>`;
+});
+document.getElementById('catFoot').innerHTML=`<tr>
+  <td><span class="foot-lbl">TOTAL</span></td>
+  <td class="n-cell c-cyan">${tT}</td>
+  <td class="n-cell c-pink">${nT}</td>
+  <td class="n-cell c-white">${gT}</td>
+</tr>`;
+
+const rl=document.getElementById('rankList');
+const ranked=Object.entries(DEPT_UNIQUE).sort((a,b)=>b[1]-a[1]);
+const maxR=ranked[0][1];
+const nums=['①','②','③','04','05','06','07','08'];
+ranked.forEach(([d,c],i)=>{
+  const col=DC[d]||'#aaa',pct=(c/maxR*100).toFixed(1),isTop=i<3;
+  rl.innerHTML+=`<div class="rank-row">
+    <div class="rank-num" style="color:${isTop?col:'var(--text-muted)'};${isTop?'text-shadow:0 0 12px '+col:''}">${nums[i]}</div>
+    <div class="rank-dept" style="color:${col}">${d}</div>
+    <div class="rank-track"><div class="rank-fill" style="width:${pct}%;background:${col}"></div></div>
+    <div class="rank-cnt" style="color:${col}">${c}</div>
+  </div>`;
+});
+</script>
+</body>
+</html>
